@@ -1,0 +1,5 @@
+# Local Telegram export is not needed by the published presentation.
+переписки/
+__pycache__/
+*.py[cod]
+.DS_Store
