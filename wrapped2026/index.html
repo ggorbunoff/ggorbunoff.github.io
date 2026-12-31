@@ -118,7 +118,8 @@ slides.splice(4,0,...profileSlides);
 
 function renderQuote(){const slot=$('quote-slot');if(!slot)return;const q=S.quotes[quoteIndex];slot.innerHTML=`<div class="quote-card curated-quote"><blockquote>«${esc(q.text)}»</blockquote></div><div class="quote-browser"><span class="micro">ЦИТАТА ${quoteIndex+1} / ${S.quotes.length}</span><div class="quote-browser-controls"><button class="circle" data-quote="-1" aria-label="Предыдущая цитата">←</button><button class="circle" data-quote="1" aria-label="Следующая цитата">→</button></div></div>`;}
 const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
-let motionMode='auto';try{const saved=localStorage.getItem('wrapped2026-motion');if(saved==='on'||saved==='off')motionMode=saved;}catch{}
+const mobileMotionDefault=window.matchMedia('(pointer: coarse), (max-width: 620px)').matches;
+let motionMode=mobileMotionDefault?'on':'auto';try{const saved=localStorage.getItem('wrapped2026-motion');if(saved==='on'||saved==='off')motionMode=saved;}catch{}
 const motionEnabled=()=>motionMode==='on'||motionMode==='auto'&&!motionPreference.matches;
 let slideMotion=null,personMotion=null;
 function syncMotionUI(){document.documentElement.dataset.motion=motionMode;const enabled=motionEnabled(),button=$('motion-toggle');button.setAttribute('aria-pressed',String(enabled));const label=enabled?'Выключить анимации':motionMode==='auto'&&motionPreference.matches?'Включить анимации (отключены настройкой устройства)':'Включить анимации';button.title=label;button.setAttribute('aria-label',label);$('motion-icon').textContent=enabled?'Ⅱ':'▶';}
